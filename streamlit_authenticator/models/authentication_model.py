@@ -568,7 +568,8 @@ class AuthenticationModel:
                                            new_password, new_email, password_hint, roles)
                 pre_authorized.remove(new_email)
                 if self.path:
-                    Helpers.update_config_file(self.path, 'pre-authorized', pre_authorized)
+                    Helpers.update_config_file(self.path, 'pre-authorized',
+                                               {'emails': pre_authorized})
                 if callback:
                     callback({'widget': 'Register user', 'new_name': new_first_name,
                               'new_last_name': new_last_name, 'new_email': new_email,
